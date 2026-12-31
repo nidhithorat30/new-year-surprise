@@ -1,0 +1,353 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #260d35, #681b57, #a83b70);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    animation: appear 0.7s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+button {
+    background: #ffc0d5;
+    color: #511638;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.emoji {
+    font-size: 65px;
+    margin: 15px;
+}
+
+.heart {
+    font-size: 38px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ENVELOPE */
+
+.envelope {
+    font-size: 100px;
+    cursor: pointer;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* QUESTIONS */
+
+.question {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+#noBtn {
+    position: relative;
+}
+
+/* FINAL NEW YEAR PAGE */
+
+.newyear {
+    background: linear-gradient(145deg, #42113f, #791e59, #b64b76);
+    max-width: 850px;
+}
+
+.newyear h1 {
+    color: #ffe6a8;
+    font-size: clamp(25px, 5vw, 43px);
+}
+
+.newyear h2 {
+    font-size: 35px;
+}
+
+.wish {
+    font-size: clamp(17px, 3vw, 24px);
+    line-height: 1.8;
+}
+
+.love-text {
+    color: #ffd0e1;
+    font-size: clamp(21px, 4vw, 31px);
+    font-weight: bold;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.small {
+    font-size: 16px;
+    color: #ffe2ee;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 : ENVELOPE -->
+
+<div class="screen active" id="screen1">
+
+    <h1>Heyyy! ❤️</h1>
+
+    <p>
+        I have a little surprise for you...
+        Are you ready? 🥹
+    </p>
+
+    <div class="envelope" onclick="showScreen(2)">
+        💌
+    </div>
+
+    <p>Tap the envelope to open it!</p>
+
+    <button onclick="showScreen(2)">
+        Open My Letter ❤️
+    </button>
+
+</div>
+
+
+<!-- SCREEN 2 : INTRO -->
+
+<div class="screen" id="screen2">
+
+    <div class="emoji">🥰</div>
+
+    <h1>Hiiii handsome! ❤️</h1>
+
+    <p>
+        Before the year ends, I wanted to make
+        something special just for you.
+    </p>
+
+    <p>
+        So, get ready for a little surprise.
+        And remember, your answers matter! 😂
+    </p>
+
+    <button onclick="showScreen(3)">
+        Let's Start! 💗
+    </button>
+
+</div>
+
+
+<!-- SCREEN 3 : QUESTIONS -->
+
+<div class="screen" id="screen3">
+
+    <h1>A Few Questions For You 🙈</h1>
+
+    <p id="questionNumber">Question 1 of 5</p>
+
+    <div class="question" id="questionText">
+        Do you love me? ❤️
+    </div>
+
+    <button onclick="nextQuestion()">
+        YES! ❤️
+    </button>
+
+    <button id="noBtn"
+        onmouseover="moveNo()"
+        ontouchstart="moveNo()"
+        onclick="moveNo()">
+        NO 🙄
+    </button>
+
+    <p id="questionMessage"></p>
+
+</div>
+
+
+<!-- SCREEN 9 : NEW YEAR WISH -->
+
+<div class="screen newyear" id="screen9">
+
+    <h1>🎆 HAPPY NEW YEAR 2027! 🎆</h1>
+
+    <h2>My Love ❤️</h2>
+
+    <p class="wish">
+        Happy New Year, Love! ❤️
+        I hope this year brings you lots of
+        happiness, success and everything you've
+        been wishing for. Keep smiling and
+        achieving all your dreams. I'm so happy
+        to have you in my life. Let's make more
+        beautiful memories together. 🫶🏻
+    </p>
+
+    <div class="heart">💗</div>
+
+    <p class="love-text">
+        I LOVE YOU
+        SOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+        MUCH! ❤️
+    </p>
+
+    <p class="small">
+        Thank you for opening my little surprise! 🥹❤️
+    </p>
+
+    <div style="font-size:30px;">
+        🎆 💗 🥂 🎇
+    </div>
+
+</div>
+
+
+<script>
+
+let currentQuestion = 0;
+
+const questions = [
+    "Do you love me? ❤️",
+    "Do you miss me? 🥺",
+    "Am I your favourite person? 🙈",
+    "Will you hold my hand forever? 🫶🏻",
+    "Will you choose me in every lifetime? 💍"
+];
+
+function showScreen(number) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number)
+        .classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        document.getElementById("questionText").innerText =
+            questions[currentQuestion];
+
+        document.getElementById("questionNumber").innerText =
+            "Question " + (currentQuestion + 1) + " of 5";
+
+        document.getElementById("questionMessage").innerText =
+            "Hehe, next question! 🙈";
+
+    } else {
+
+        showScreen(9);
+
+    }
+
+}
+
+function moveNo() {
+
+    const button = document.getElementById("noBtn");
+
+    const x = Math.random() * 180 - 90;
+    const y = Math.random() * 100 - 50;
+
+    button.style.transform =
+        "translate(" + x + "px, " + y + "px)";
+
+}
+
+</script>
+
+</body>
+</html>
